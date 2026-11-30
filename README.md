@@ -1,36 +1,57 @@
 # BitChest
-BitChest est une application qui permet aux particuliers d’acheter et de vendre des cryptomonnaies, telles que le Bitcoin ou l’Ethereum.
 
-# 1. Installer les dependances PHP
+> Web app that lets individuals buy and sell cryptocurrencies such as Bitcoin or Ethereum.
+
+*[Version française plus bas](#version-française)*
+
+## Features
+
+- Authentication with two roles: client and administrator
+- Market view with price history and charts for 10 cryptocurrencies
+- Buy and sell cryptocurrencies, with a wallet and transaction history
+- Admin area to manage users (create, edit, delete)
+- Automatic quote updates through a Symfony console command
+
+## Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Front-end | React 19 · Vite · Tailwind CSS · Recharts · Lightweight Charts |
+| Back-end | Symfony 8 · PHP 8.4 · API Platform · Doctrine ORM |
+| Database | MySQL 8 |
+| Tests | PHPUnit · Vitest + Testing Library |
+
+## Getting started
+
+### Back-end
+
+```bash
 cd backend && composer install
- 
-# 2. Configurer l'environnement
-cp .env .env.local
-# Modifier DATABASE_URL dans .env.local :
-# DATABASE_URL="mysql://root:root@127.0.0.1:3306/BitChest?serverVersion=8.0.44&charset=utf8"
-
- 
-# 3. Creer la base et executer les migrations
+cp .env .env.local   # then set DATABASE_URL in .env.local
 php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate
- 
-# 4. Charger le jeu d'essai (10 cryptos + 30j historique + comptes)
-php bin/console doctrine:fixtures:load
- 
-# 5. Demarrer le serveur Symfony
+php bin/console doctrine:fixtures:load        # 10 cryptos, 30 days of history, test accounts
 symfony server:start
- 
-# 6. Lancer la mise a jour des cotations
-php bin/console app:update-quotes --watch
-12.3 Installation du frontend
-# 1. Installer les dependances
+php bin/console app:update-quotes --watch     # live quote updates
+```
+
+### Front-end
+
+```bash
 cd frontend && npm install
- 
-# 2. Lancer en mode developpement
-npm run dev
- 
-# 3. Lancer les tests (87 tests doivent passer)
-npm run test
- 
-# 4. Build de production
-npm run build
+npm run dev      # development server
+npm run test     # test suite
+npm run build    # production build
+```
+
+---
+
+## Version française
+
+**BitChest** permet aux particuliers d'acheter et de vendre des cryptomonnaies (Bitcoin, Ethereum…).
+
+**Fonctionnalités :** authentification avec deux rôles (client et administrateur), consultation du marché avec historique et graphiques des cours de 10 cryptomonnaies, achat et vente avec portefeuille et historique des transactions, espace d'administration des utilisateurs (création, modification, suppression), mise à jour automatique des cotations par une commande Symfony.
+
+**Stack :** React 19, Tailwind CSS, Recharts, Symfony 8, API Platform, Doctrine, MySQL 8, PHPUnit et Vitest.
+
+**Installation :** voir la section *Getting started* ci-dessus.
