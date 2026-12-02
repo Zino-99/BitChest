@@ -4,6 +4,8 @@
 
 *[Version française plus bas](#version-française)*
 
+👥 **School team project**, built with [djamel-ouazib](https://github.com/djamel-ouazib).
+
 ## Features
 
 - Authentication with two roles: client and administrator
@@ -47,6 +49,8 @@ npm run build    # production build
 ---
 
 ## Version française
+
+👥 **Projet d'équipe réalisé en formation**, avec [djamel-ouazib](https://github.com/djamel-ouazib).
 
 **BitChest** permet aux particuliers d'acheter et de vendre des cryptomonnaies (Bitcoin, Ethereum…).
 
